@@ -19,7 +19,7 @@ RULE_INFO = {
     'children_over_3': ('subjective cap', 'one booking with 10 children; likely a typo'),
     'babies_over_2': ('subjective cap', 'two bookings with 9 and 10 babies; likely typos'),
     'adr_outside_0_1000': ('definition error', 'negative ADR or 5,400 (next largest is 510)'),
-    'parking_over_3': ('subjective cap', 'one booking with 8 parking spaces'),
+    'parking_over_3': ('subjective cap', 'two bookings with 8 parking spaces each'),
 }
 
 

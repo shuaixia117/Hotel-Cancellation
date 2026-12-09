@@ -106,8 +106,11 @@ def main() -> None:
     show('Cancellation rate by waiting list > 0', hotel.groupby(hotel['days_in_waiting_list'] > 0)['is_canceled'].mean().round(3))
     show('Cancellation rate when a field is missing (True) vs present',
          pd.DataFrame({c: hotel.groupby(hotel[c].isna())['is_canceled'].mean() for c in ['agent', 'company', 'country']}).round(3))
+    raw_distribution_figure(hotel)
 
-    # ---------- Raw distributions ----------
+
+def raw_distribution_figure(hotel: pd.DataFrame) -> None:
+    """Monthly bookings, lead time, nights and ADR of the raw data (figures/00_raw_distributions.png)."""
     fig, axes = plt.subplots(2, 2, figsize=(11, 7))
     monthly = hotel.groupby(hotel['arrival_date'].dt.to_period('M')).size()
     axes[0, 0].plot(monthly.index.to_timestamp(), monthly, 'o-')
@@ -127,6 +130,25 @@ def main() -> None:
     config.FIGURES_DIR.mkdir(exist_ok=True)
     fig.savefig(config.FIGURES_DIR / '00_raw_distributions.png', dpi=200, bbox_inches='tight')
     plt.close(fig)
+
+
+def leakage_evidence(df: pd.DataFrame) -> pd.DataFrame:
+    """Cancellation rates behind the feature availability audit, computed on the given (cleaned) bookings."""
+    checks = {
+        'required_car_parking_spaces > 0': df['required_car_parking_spaces'] > 0,
+        'assigned_room_type != reserved_room_type': df['assigned_room_type'] != df['reserved_room_type'],
+        'total_of_special_requests >= 1': df['total_of_special_requests'] >= 1,
+        'booking_changes > 0': df['booking_changes'] > 0,
+        'days_in_waiting_list > 0': df['days_in_waiting_list'] > 0,
+        "country missing ('UNK')": df['country'] == 'UNK',
+        "deposit_type == 'Non Refund'": df['deposit_type'] == 'Non Refund',
+    }
+    rows = []
+    for name, flag in checks.items():
+        rows.append({'condition': name, 'bookings_true': int(flag.sum()), 'share_true': flag.mean(),
+                     'cancel_rate_true': df.loc[flag, 'is_canceled'].mean(),
+                     'cancel_rate_false': df.loc[~flag, 'is_canceled'].mean()})
+    return pd.DataFrame(rows)
 
 
 if __name__ == '__main__':

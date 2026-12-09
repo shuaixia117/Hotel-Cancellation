@@ -111,14 +111,14 @@ def coverage_curve(strategies: dict[str, np.ndarray], p_cancel, booking_value, y
             rows.append({'strategy': name, 'scenario': scenario.name, 'coverage': c, 'targeted_bookings': r['targeted_bookings'],
                          'expected_net_benefit': r['expected_net_benefit'],
                          'outcome_conditioned_net_benefit': r['outcome_conditioned_net_benefit']})
-    # Random targeting: expected value of a random draw of the same size
+    # Random targeting: average over all random draws of the same size (in both views)
     p, y = np.asarray(p_cancel, dtype=float), np.asarray(y, dtype=float)
     value = scenario.value_per_prevented(booking_value)
     per_booking = {view: (outcome * value).mean() * scenario.effectiveness - scenario.cost_per_contact if len(y) else 0.0
                    for view, outcome in [('expected', p), ('outcome_conditioned', y)]}
     for c in coverages:
         k = int(round(c * len(y)))
-        rows.append({'strategy': 'Random (expected)', 'scenario': scenario.name, 'coverage': c, 'targeted_bookings': k,
+        rows.append({'strategy': 'Random (average)', 'scenario': scenario.name, 'coverage': c, 'targeted_bookings': k,
                      'expected_net_benefit': k * per_booking['expected'],
                      'outcome_conditioned_net_benefit': k * per_booking['outcome_conditioned']})
     return pd.DataFrame(rows)

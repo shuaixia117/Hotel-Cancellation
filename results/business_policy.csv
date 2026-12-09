@@ -1,7 +1,7 @@
 stage,policy,scenario,coverage,targeted_bookings,expected_prevented_cancellations,total_intervention_cost,expected_incremental_contribution,expected_net_benefit,expected_break_even_effectiveness,observed_cancellations_targeted,outcome_conditioned_prevented_cancellations,outcome_conditioned_incremental_contribution,outcome_conditioned_net_benefit,outcome_conditioned_break_even_effectiveness
-validation,contact if expected incremental profit > 0,Conservative,0.000777001,11,0.480536,110,165.924,55.9244,0.0662953,9,0.9,361.648,251.648,0.0304163
-validation,contact if expected incremental profit > 0,Base,0.287702,4073,297.712,20365,38784.8,18419.8,0.105015,1625,325,44535,24170,0.0914562
-validation,contact if expected incremental profit > 0,Optimistic,0.687787,9737,869.081,29211,135853,106642,0.0645058,3203,960.9,154102,124891,0.056867
-test,contact if expected incremental profit > 0,Conservative,0.0095185,239,11.8126,2390,2971.63,581.631,0.0804272,155,15.5,4007.5,1617.5,0.0596382
-test,contact if expected incremental profit > 0,Base,0.454976,11424,887.013,57120,142869,85749.3,0.0799612,4744,948.8,163226,106106,0.0699889
-test,contact if expected incremental profit > 0,Optimistic,0.763232,19164,1891,57492,412196,354704,0.0418432,6491,1947.3,460263,402771,0.0374734
+validation,contact if expected incremental profit > 0,Conservative,0.000777000777,11,0.4805355905,110,165.9243683,55.92436829,0.06629526521,9,0.9,361.64844,251.64844,0.03041627941
+validation,contact if expected incremental profit > 0,Base,0.2877021968,4073,297.7116384,20365,38784.79617,18419.79617,0.1050153772,1625,325,44534.99856,24169.99856,0.09145616104
+validation,contact if expected incremental profit > 0,Optimistic,0.6877869605,9737,869.0808427,29211,135852.9617,106641.9617,0.06450577072,3203,960.9,154101.6084,124890.6084,0.05686702489
+test,contact if expected incremental profit > 0,Conservative,0.009518499343,239,11.81257256,2390,2971.631482,581.6314823,0.08042720015,155,15.5,4007.50164,1617.50164,0.05963815401
+test,contact if expected incremental profit > 0,Base,0.4549763033,11424,887.0126737,57120,142869.2758,85749.27576,0.07996120887,4744,948.8,163225.9224,106105.9224,0.06998888309
+test,contact if expected incremental profit > 0,Optimistic,0.7632323071,19164,1890.997843,57492,412195.8561,354703.8561,0.04184321541,6491,1947.3,460262.766,402770.766,0.03747337668

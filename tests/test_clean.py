@@ -13,7 +13,7 @@ def test_booking_date_is_arrival_minus_lead_time():
 
 def test_reconstructed_booking_dates_are_plausible(data):
     assert (data['booking_date'] <= data['arrival_date']).all()
-    assert data['booking_date'].min() >= pd.Timestamp('2013-06-01')   # max lead time is 737 days before 2015-07-01
+    assert data['booking_date'].min() >= pd.Timestamp('2013-06-01')   # cleaned max lead time is 709 days before 2015-07-01
 
 
 def test_cancellations_are_resolved_by_arrival(data):
@@ -56,3 +56,11 @@ def test_cleaning_report_totals(raw):
     report = clean.cleaning_report(raw).set_index('rule')
     assert report.loc['ANY RULE (total removed)', 'rows_flagged'] == 850
     assert set(clean.RULE_INFO) <= set(report.index)
+
+
+def test_leakage_evidence_shows_parking_is_recorded_at_arrival(data):
+    from src.explore import leakage_evidence
+    t = leakage_evidence(data).set_index('condition')
+    assert t.loc['required_car_parking_spaces > 0', 'cancel_rate_true'] == 0
+    assert t.loc["deposit_type == 'Non Refund'", 'cancel_rate_true'] > 0.99
+    assert ((t['share_true'] > 0) & (t['share_true'] < 1)).all()

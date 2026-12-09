@@ -96,7 +96,7 @@ def top_k(y, score, share: float) -> dict:
 def top_k_table(y, scores: dict[str, np.ndarray], shares=config.TOP_K) -> pd.DataFrame:
     rows = [{'model': name, **top_k(y, s, share)} for name, s in scores.items() for share in shares]
     base = np.mean(y)
-    rows += [{'model': 'Random (expected)', 'k_share': share, 'k': int(round(share * len(y))),
+    rows += [{'model': 'Random (average)', 'k_share': share, 'k': int(round(share * len(y))),
               'precision': base, 'recall': share, 'lift': 1.0} for share in shares]
     return pd.DataFrame(rows)
 
@@ -137,6 +137,6 @@ def daily_metrics(daily: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for col in daily.columns.drop('actual'):
         err = daily[col] - daily['actual']
-        rows.append({'forecast': col, 'mae': err.abs().mean(), 'rmse': np.sqrt((err ** 2).mean()),
+        rows.append({'prediction': col, 'mae': err.abs().mean(), 'rmse': np.sqrt((err ** 2).mean()),
                      'bias': err.mean(), 'correlation': daily[col].corr(daily['actual'])})
     return pd.DataFrame(rows)

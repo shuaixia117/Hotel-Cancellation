@@ -47,7 +47,7 @@ def test_top_k_breaks_ties_reproducibly_and_rejects_empty_input():
 def test_top_k_table_includes_random_baseline():
     y, p = calibrated_sample(2000)
     t = ev.top_k_table(y, {'model': p}, [0.1, 0.2])
-    rand = t[t['model'] == 'Random (expected)']
+    rand = t[t['model'] == 'Random (average)']
     assert np.allclose(rand['lift'], 1) and np.allclose(rand['recall'], [0.1, 0.2])
     assert (t.loc[t['model'] == 'model', 'lift'] > 1).all()
 
@@ -74,10 +74,10 @@ def test_calibration_table_bins():
     assert len(t) == 10 and t['n'].sum() == 1000 and t['mean_predicted'].is_monotonic_increasing
 
 
-def test_daily_forecast_metrics():
+def test_daily_totals_metrics():
     df = pd.DataFrame({'arrival_date': pd.to_datetime(['2017-01-01'] * 2 + ['2017-01-02'] * 2), 'is_canceled': [1, 0, 1, 1]})
     daily = ev.daily_totals(df, {'perfect': np.array([1, 0, 1, 1.0]), 'low': np.array([0, 0, 0.5, 0.5])})
-    m = ev.daily_metrics(daily).set_index('forecast')
+    m = ev.daily_metrics(daily).set_index('prediction')
     assert m.loc['perfect', 'mae'] == 0 and m.loc['perfect', 'rmse'] == 0
     assert m.loc['low', 'bias'] == pytest.approx(-1.0)
 

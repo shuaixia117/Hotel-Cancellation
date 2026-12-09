@@ -10,7 +10,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from src import business, clean, config, visualize
+from src import business, clean, config, explore, visualize
 from src import evaluate as ev
 from src import features as ft
 from src import model as md
@@ -20,7 +20,7 @@ OVERALL, HOTEL = 'Overall rate baseline', 'Hotel rate baseline'
 
 
 def save(df: pd.DataFrame, name: str, **kwargs) -> None:
-    df.to_csv(config.RESULTS_DIR / name, index=kwargs.pop('index', False), float_format='%.6g', **kwargs)
+    df.to_csv(config.RESULTS_DIR / name, index=kwargs.pop('index', False), float_format='%.10g', **kwargs)
 
 
 def check_splits(s: ft.Splits) -> None:
@@ -81,9 +81,13 @@ def main(n_boot: int = config.N_BOOTSTRAP) -> None:
     # ---------- Data ----------
     clean.main()
     df = ft.load_clean()
+    save(explore.leakage_evidence(df), 'leakage_evidence.csv')
     splits = ft.make_splits(df)
     check_splits(splits)
-    save(ft.split_summary(splits), 'split_summary.csv')
+    modeling = ft.Splits(*(non_refund_free(getattr(splits, f)) for f in ('train', 'validation', 'refit', 'test')))
+    save(pd.concat([ft.split_summary(splits).assign(population='all bookings'),
+                    ft.split_summary(modeling).assign(population='excluding Non Refund (modeling population)')]),
+         'split_summary.csv')
     save(ft.unseen_level_report(splits), 'encoding_fallbacks.csv')
     print(ft.split_summary(splits).to_string(index=False))
 
@@ -154,9 +158,9 @@ def main(n_boot: int = config.N_BOOTSTRAP) -> None:
     save(subgroups, 'subgroup_performance.csv')
 
     daily = ev.daily_totals(test_s, {STRICT: p, HOTEL: preds[HOTEL]})
-    save(daily, 'daily_forecast.csv', index=True)
+    save(daily, 'daily_totals.csv', index=True)
     daily_table = ev.daily_metrics(daily)
-    save(daily_table, 'daily_forecast_metrics.csv')
+    save(daily_table, 'daily_totals_metrics.csv')
 
     coefs = md.coefficient_table(strict)
     save(coefs, 'model_coefficients.csv')
@@ -239,6 +243,9 @@ def main(n_boot: int = config.N_BOOTSTRAP) -> None:
         json.dump(headline, f, indent=2, default=float)
 
     # ---------- Figures ----------
+    raw = clean.load_raw()
+    explore.raw_distribution_figure(raw.assign(arrival_date=clean.arrival_date(raw),
+                                               total_nights=raw['stays_in_weekend_nights'] + raw['stays_in_week_nights']))
     visualize.descriptive(df, train_s, non_refund_free(df))
     visualize.temporal_design(df)
     visualize.model_comparison(ci)
