@@ -17,7 +17,7 @@
 - Coefficients of individual agents, the company flag, the full board meal plan and some segments change substantially without duplicates and are not treated as robust insights.
 
 **Non Refund bookings**
-- They are handled by a simple rule (training cancellation rate 99.2%). Their unusual pattern (mostly group blocks, very high cancellation) suggests a data or process artifact that the public data cannot explain.
+- They are handled by a simple rule (their training cancellation rate: 99.0% in the selection window, 99.2% in the final training window). Their unusual pattern (mostly group blocks, very high cancellation) suggests a data or process artifact that the public data cannot explain.
 
 **Validation design**
 - One validation window (July–December 2016 bookings) with a different season mix than the test window. Rolling-origin validation was not feasible with 26 months of data.
