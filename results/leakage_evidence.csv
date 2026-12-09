@@ -1,0 +1,8 @@
+condition,bookings_true,share_true,cancel_rate_true,cancel_rate_false
+required_car_parking_spaces > 0,7390,0.06234182554,0,0.3972739541
+assigned_room_type != reserved_room_type,14451,0.1219082166,0.05487509515,0.4166050207
+total_of_special_requests >= 1,48757,0.4113126371,0.2184301741,0.4801599243
+booking_changes > 0,17843,0.1505230302,0.1581572606,0.4104888924
+days_in_waiting_list > 0,3691,0.03113716889,0.6391221891,0.363938737
+country missing ('UNK'),473,0.003990214274,0.1205073996,0.373516732
+deposit_type == 'Non Refund',14586,0.1230470727,0.993624023,0.2853569848

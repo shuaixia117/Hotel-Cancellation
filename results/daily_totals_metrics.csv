@@ -1,0 +1,3 @@
+prediction,mae,rmse,bias,correlation
+Logistic (strict),4.40716167,5.876215445,-0.9787756666,0.9441804414
+Hotel rate baseline,7.367354639,9.467579504,-1.486163743,0.8844837468

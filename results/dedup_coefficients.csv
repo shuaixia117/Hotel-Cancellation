@@ -1,34 +1,34 @@
 term,coef_all_rows,coef_deduplicated,robust_to_dedup
-Intercept,-1.96235,-2.26627,False
-hotel[T.Resort Hotel],-0.961436,-0.862902,True
-market_segment[T.Aviation],1.25183,1.35683,True
-market_segment[T.Complementary],0.375402,0.432837,True
-market_segment[T.Corporate],0.837816,0.977419,True
-market_segment[T.Direct],0.313057,0.317482,True
-market_segment[T.Groups],0.585302,0.290349,False
-market_segment[T.Offline TA/TO],-0.0359794,-0.34936,False
-customer_type[T.Contract],-0.457087,-0.606846,True
-customer_type[T.Group],-0.33646,-0.285571,True
-customer_type[T.Transient-Party],-0.488614,-0.74788,False
-agent_group[T.1],-0.0968086,-0.236786,True
-agent_group[T.14],-0.400119,-0.356642,True
-agent_group[T.240],0.791675,0.856631,True
-agent_group[T.241],-0.732022,-0.702772,True
-agent_group[T.250],-0.0906684,-0.125422,True
-agent_group[T.28],-2.21647,-1.61894,False
-agent_group[T.6],-0.905337,-0.211176,False
-agent_group[T.7],-1.14627,-0.898613,False
-agent_group[T.8],-0.278166,-0.0154927,False
-agent_group[T.9],0.284966,0.510073,False
-agent_group[T.Other],-0.416748,-0.283973,True
-meal[T.FB],1.00595,0.520668,False
-meal[T.HB],-0.0316462,0.0152689,False
-meal[T.SC],0.162126,0.198015,True
-distribution_channel[T.Corporate],0.183892,-0.237125,False
-distribution_channel[T.Direct],-0.513014,-0.363875,True
-distribution_channel[T.GDS],0.181895,0.503191,False
-np.log1p(lead_time),0.332216,0.34042,True
-np.log1p(lead_time):hotel[T.Resort Hotel],0.0977693,0.111841,True
-prev_stay,-1.02963,-1.04906,True
-kids,0.134708,0.194068,True
-has_company_id,-1.18597,-0.661068,False
+Intercept,-1.962345055,-2.266269748,False
+hotel[T.Resort Hotel],-0.9614356308,-0.86290207,True
+market_segment[T.Aviation],1.251830335,1.356831767,True
+market_segment[T.Complementary],0.3754023766,0.4328374301,True
+market_segment[T.Corporate],0.8378156673,0.9774188895,True
+market_segment[T.Direct],0.3130574494,0.3174815653,True
+market_segment[T.Groups],0.585302344,0.2903488649,False
+market_segment[T.Offline TA/TO],-0.03597937991,-0.3493600528,False
+customer_type[T.Contract],-0.4570874394,-0.6068455833,True
+customer_type[T.Group],-0.3364596151,-0.2855712452,True
+customer_type[T.Transient-Party],-0.4886138712,-0.7478800007,False
+agent_group[T.1],-0.09680859248,-0.236786226,True
+agent_group[T.14],-0.400118521,-0.3566418273,True
+agent_group[T.240],0.7916753431,0.8566313738,True
+agent_group[T.241],-0.7320222856,-0.7027723981,True
+agent_group[T.250],-0.09066837497,-0.1254216727,True
+agent_group[T.28],-2.216474022,-1.618936378,False
+agent_group[T.6],-0.9053370047,-0.2111758675,False
+agent_group[T.7],-1.146267986,-0.8986133028,False
+agent_group[T.8],-0.2781664477,-0.01549265224,False
+agent_group[T.9],0.2849663279,0.5100728505,False
+agent_group[T.Other],-0.4167478869,-0.2839728605,True
+meal[T.FB],1.005945679,0.5206675591,False
+meal[T.HB],-0.0316461957,0.01526887115,False
+meal[T.SC],0.1621260339,0.198015174,True
+distribution_channel[T.Corporate],0.1838921789,-0.2371249852,False
+distribution_channel[T.Direct],-0.5130137668,-0.3638746817,True
+distribution_channel[T.GDS],0.1818952345,0.5031911877,False
+np.log1p(lead_time),0.3322161111,0.3404203167,True
+np.log1p(lead_time):hotel[T.Resort Hotel],0.09776932651,0.1118412381,True
+prev_stay,-1.029630317,-1.049055443,True
+kids,0.1347084228,0.1940684429,True
+has_company_id,-1.185966653,-0.6610675654,False
