@@ -15,6 +15,8 @@ An interpretable model that estimates, **at booking time**, how likely a hotel r
 | **Ranking** | The 10% highest-risk bookings contain 19.4% of all cancellations (lift 1.94) |
 | **Main caveat** | Only final booking records exist, so availability at booking time is a judgment for some features |
 
+**▶ [Interactive decision simulator](https://shuaixia117.github.io/Hotel-Cancellation/simulator/)**: change the retention assumptions and see which bookings are worth contacting.
+
 **Contents:** [Business problem](#1-business-problem) · [Data](#2-data-and-processing) · [Why logistic regression](#3-why-interpretable-logistic-regression) · [Leakage and validation](#4-leakage-control-and-temporal-validation) · [Performance](#5-predictive-performance) · [Risk factors](#6-what-is-associated-with-cancellation-risk) · [Decision support](#7-decision-support) · [Limitations](#8-limitations) · [Reproduction](#reproduction)
 
 ## 1. Business Problem
@@ -168,6 +170,8 @@ Expected (ex-ante) values, Base scenario, contacting the 20% of test bookings wi
 
 ![Net benefit vs coverage](figures/16_net_benefit_vs_coverage.png)
 
+**Try it yourself:** the [interactive decision simulator](https://shuaixia117.github.io/Hotel-Cancellation/simulator/) recomputes these numbers in the browser for any choice of *c*, *e*, *m* and *r*. It uses the same predicted probabilities and rankings as `src/business.py`; `tests/test_simulator.py` checks that both give identical results.
+
 Not modeled: displacement of other bookings, capacity and overbooking, behavioral changes caused by contacts, revenue kept from deposits. Non Refund bookings are excluded from the simulation. Details: [`docs/methodology.md`](docs/methodology.md#8-business-simulation).
 
 ## 8. Limitations
@@ -237,6 +241,7 @@ Hotel-Cancellation/
 ├── .github/workflows/tests.yml   # CI: lint, unit tests, pipeline smoke test
 ├── data/                         # raw and cleaned CSV
 ├── docs/                         # methodology, data dictionary, limitations
+│   └── simulator/                # interactive decision simulator (GitHub Pages)
 ├── figures/                      # all figures (generated)
 ├── results/                      # all result tables (generated)
 ├── src/
