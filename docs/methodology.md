@@ -221,6 +221,11 @@ Booking-specific costs or effects would require ranking by E[ΔΠ_i] directly; t
 - Coverage curves (`results/business_coverage_curve.csv`, `figures/16_net_benefit_vs_coverage.png`) are a comparative scenario
   analysis. Their maxima on the test set are not independently validated optima.
 
+**Interactive simulator.** `docs/simulator/` is a static page ([live version](https://shuaixia117.github.io/Hotel-Cancellation/simulator/)) that applies the same
+formula in the browser. `python -m src.run_pipeline` exports `docs/simulator/data.json`, which holds the test bookings'
+predicted probabilities, room revenue, observed outcomes and the two rankings. `tests/test_simulator.py` runs the page's
+JavaScript core in Node and checks it against `src/business.py` and the published results.
+
 **Risk tiers.** Cut points at the 50th and 80th percentiles of predicted risk on the final training data, applied unchanged to the test set.
 
 **Not modeled.** Behavioral changes caused by the contact beyond preventing a cancellation; displacement of other bookings by a

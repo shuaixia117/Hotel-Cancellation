@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancellation Retention Simulator · Hotel Booking Cancellation</title>
+<meta name="description" content="Interactive what-if simulator: which hotel bookings to contact, given predicted cancellation risk and assumed retention economics.">
+<style>
+  .viz-root {
+    color-scheme: light;
+    --page: #f9f9f9; --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
+    --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+    --series-1: #257de0; --series-2: #f47230; --reference: #666666;
+    --warn-bg: #fff6e0; --warn-ink: #6b4a00; --accent: #257de0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+      --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+      --series-1: #338ced; --series-2: #e76624; --reference: #9c9c9c;
+      --warn-bg: #2b2414; --warn-ink: #f3d79b; --accent: #338ced;
+    }
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --series-1: #338ced; --series-2: #e76624; --reference: #9c9c9c;
+    --warn-bg: #2b2414; --warn-ink: #f3d79b; --accent: #338ced;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .viz-root {
+    min-height: 100vh; background: var(--page); color: var(--text-primary);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  header h1 { font-size: 26px; font-weight: 650; margin: 0 0 4px; }
+  header p { margin: 0 0 12px; color: var(--text-secondary); max-width: 860px; }
+  a { color: var(--accent); }
+  .banner {
+    background: var(--warn-bg); color: var(--warn-ink); border-radius: 8px; padding: 10px 14px;
+    margin: 0 0 20px; font-size: 14px;
+  }
+  .grid { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .card h2 { font-size: 15px; font-weight: 650; margin: 0 0 12px; }
+  .presets { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+  button {
+    font: inherit; font-size: 14px; border: 1px solid var(--border); background: var(--surface-1);
+    color: var(--text-primary); border-radius: 8px; padding: 6px 10px; cursor: pointer;
+  }
+  button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .control { margin-bottom: 14px; }
+  .control label { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+  .control output { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .control small { display: block; color: var(--text-secondary); font-size: 12.5px; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+  legend { font-size: 14px; margin-bottom: 4px; }
+  .radio { display: block; font-size: 14px; }
+  .main { display: grid; gap: 20px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .tile .label { color: var(--text-secondary); font-size: 13px; }
+  .tile .value { font-size: 22px; font-weight: 600; margin-top: 2px; }
+  .tile .note { color: var(--text-secondary); font-size: 12.5px; }
+  .hero { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+  .hero .value { font-size: 48px; line-height: 1.1; }
+  .secondary { opacity: 0.95; border-style: dashed; }
+  .chart-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-secondary); }
+  .legend span::before { content: ""; display: inline-block; width: 16px; height: 2px; vertical-align: middle; margin-right: 6px; background: var(--k); }
+  .legend .dash::before { background: repeating-linear-gradient(90deg, var(--k) 0 4px, transparent 4px 7px); }
+  .chart { position: relative; }
+  svg { width: 100%; height: auto; display: block; }
+  .tooltip {
+    position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    min-width: 200px; display: none;
+  }
+  .tooltip .row { display: flex; align-items: center; gap: 8px; }
+  .tooltip .row i { width: 12px; height: 2px; background: var(--k); display: inline-block; }
+  .tooltip .row b { font-variant-numeric: tabular-nums; }
+  .tooltip .row span { color: var(--text-secondary); }
+  .caption { color: var(--text-secondary); font-size: 13px; margin: 8px 0 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; margin-top: 10px; font-size: 14px; }
+  th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; }
+  footer { color: var(--text-secondary); font-size: 13px; margin-top: 24px; }
+  .error { color: #dc3c3d; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+  <header>
+    <h1>Which bookings should a hotel contact?</h1>
+    <p>A what-if simulator built on the cancellation-risk model of the
+      <a href="https://github.com/shuaixia117/Hotel-Cancellation">Hotel Booking Cancellation</a> project.
+      Change the retention assumptions and see how many of the <span id="n-bookings">…</span> test bookings are worth contacting.</p>
+    <div class="banner" role="note"><strong>Illustrative.</strong> The predicted probabilities come from the model; the four
+      economic parameters are <strong>assumptions</strong> chosen by you. The data contains no retention experiments, so no value here is realized profit.</div>
+  </header>
+
+  <div class="grid">
+    <aside class="card" aria-label="Assumptions">
+      <h2>Assumptions</h2>
+      <div class="presets" role="group" aria-label="Scenario presets" id="presets"></div>
+
+      <div class="control">
+        <label for="c">Cost per contact <output id="c-out"></output></label>
+        <input type="range" id="c" min="0" max="30" step="0.5">
+        <small>Cost of one retention action, in ADR currency units</small>
+      </div>
+      <div class="control">
+        <label for="e">Effectiveness <output id="e-out"></output></label>
+        <input type="range" id="e" min="0" max="60" step="1">
+        <small>Share of would-be cancellations a contact prevents</small>
+      </div>
+      <div class="control">
+        <label for="m">Contribution margin <output id="m-out"></output></label>
+        <input type="range" id="m" min="0" max="80" step="1">
+        <small>Profit share of room revenue (ADR × nights)</small>
+      </div>
+      <div class="control">
+        <label for="r">Replacement probability <output id="r-out"></output></label>
+        <input type="range" id="r" min="0" max="100" step="1">
+        <small>Chance a canceled room would have been resold anyway</small>
+      </div>
+
+      <fieldset>
+        <legend>Rank bookings by</legend>
+        <label class="radio"><input type="radio" name="strategy" value="value" checked> Expected value (risk × booking value)</label>
+        <label class="radio"><input type="radio" name="strategy" value="risk"> Cancellation risk only</label>
+      </fieldset>
+
+      <div class="control">
+        <label for="cov">Contact the top <output id="cov-out"></output></label>
+        <input type="range" id="cov" min="0" max="100" step="1">
+      </div>
+      <button type="button" class="primary" id="use-rule">Use the decision rule</button>
+      <small style="display:block;margin-top:6px;color:var(--text-secondary)">Contact every booking whose expected profit is positive.</small>
+    </aside>
+
+    <section class="main">
+      <div class="tiles" aria-live="polite">
+        <div class="tile hero">
+          <div>
+            <div class="label">Expected net benefit</div>
+            <div class="value" id="t-net">…</div>
+          </div>
+          <div class="note" id="t-net-note"></div>
+        </div>
+        <div class="tile"><div class="label">Bookings contacted</div><div class="value" id="t-k">…</div><div class="note" id="t-k-note"></div></div>
+        <div class="tile"><div class="label">Expected prevented cancellations</div><div class="value" id="t-prev">…</div></div>
+        <div class="tile"><div class="label">Intervention cost</div><div class="value" id="t-cost">…</div></div>
+        <div class="tile"><div class="label">Expected incremental contribution</div><div class="value" id="t-contrib">…</div></div>
+        <div class="tile"><div class="label">Break-even effectiveness</div><div class="value" id="t-be">…</div><div class="note">Effectiveness at which this selection breaks even</div></div>
+        <div class="tile"><div class="label">Decision rule</div><div class="value" id="t-rule">…</div><div class="note" id="t-rule-note"></div></div>
+        <div class="tile secondary"><div class="label">Retrospective check (outcome-conditioned)</div><div class="value" id="t-oc">…</div>
+          <div class="note">Observed test outcomes in place of predicted risk, same assumptions. Not realized profit.</div></div>
+      </div>
+
+      <div class="card">
+        <div class="chart-head">
+          <h2 style="margin:0">Expected net benefit by coverage <span style="font-weight:400;color:var(--text-secondary)">(ADR units)</span></h2>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div class="chart" id="chart"></div>
+        <p class="caption">Each point targets the given share of test bookings, highest-ranked first, under the assumptions on the left.
+          The vertical line is your current choice; the ring marks the decision rule.</p>
+      </div>
+
+      <div class="card">
+        <details>
+          <summary>Table view</summary>
+          <table id="table" aria-label="Expected net benefit at selected coverage levels"></table>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>Model: logistic regression on booking-time features, trained on arrivals before 2017-01-01 and applied to
+      <span id="population">…</span>. Room revenue is revenue, not profit; ADR currency is not stated in the source data.
+      Not modeled: displacement of other bookings, capacity, behavioral effects of the contact, deposits (Non Refund bookings are excluded).
+      Method: <a href="https://github.com/shuaixia117/Hotel-Cancellation/blob/main/docs/methodology.md#8-business-simulation">methodology</a>.
+      Data file generated by <code>python -m src.run_pipeline</code>.</p>
+  </footer>
+</div>
+</div>
+<script src="sim-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

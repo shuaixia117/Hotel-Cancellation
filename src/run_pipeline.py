@@ -219,6 +219,13 @@ def main(n_boot: int = config.N_BOOTSTRAP) -> None:
          for sc in business.scenarios()]
         + [{'stage': 'test', **business.threshold_policy(p, value, sc, y)} for sc in business.scenarios()])
     save(policy, 'business_policy.csv')
+    config.SIMULATOR_DATA.parent.mkdir(parents=True, exist_ok=True)
+    meta = {'population': 'test bookings made 2017-01-01 to 2017-08-31, excluding Non Refund',
+            'model': STRICT, 'n': len(test_s), 'cancel_rate': float(y.mean()),
+            'value': 'room revenue = ADR x nights (ADR currency units; not profit)',
+            'generated_by': 'python -m src.run_pipeline'}
+    with open(config.SIMULATOR_DATA, 'w') as f:
+        json.dump(business.simulator_data(p, value, y, meta), f, separators=(',', ':'))
 
     # ---------- Headline numbers ----------
     def ci_of(model, metric):
