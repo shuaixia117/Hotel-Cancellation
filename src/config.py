@@ -13,6 +13,7 @@ FIGURES_DIR = ROOT / 'figures'
 RESULTS_DIR = ROOT / 'results'
 RAW_DATA = DATA_DIR / 'hotels_raw.csv'
 CLEAN_DATA = DATA_DIR / 'hotel_booking_clean.csv'
+SIMULATOR_DATA = ROOT / 'docs' / 'simulator' / 'data.json'   # input of the interactive decision simulator
 
 SEED = 42
 

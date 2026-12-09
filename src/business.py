@@ -164,3 +164,21 @@ def risk_tiers(p_reference, p_eval, y_eval, booking_value, quantiles=config.RISK
     table['share_of_cancellations'] = table['cancellations'] / table['cancellations'].sum()
     table['canceled_booking_value'] = df[df['y'] == 1].groupby('tier', observed=False)['value'].sum()
     return table.reset_index(), cuts
+
+
+def simulator_data(p_cancel, booking_value, y, meta: dict) -> dict:
+    """Input of the interactive decision simulator (docs/simulator/).
+
+    Holds, for every evaluation booking, the predicted probability, room revenue and observed outcome, plus the
+    rankings used here, so the page reproduces this module's numbers exactly (checked in tests/test_simulator.py).
+    """
+    p, v, y = np.asarray(p_cancel, dtype=float), np.asarray(booking_value, dtype=float), np.asarray(y, dtype=int)
+    return {
+        'meta': meta,
+        'scenarios': {name: dict(params) for name, params in config.SCENARIOS.items()},
+        'p': [round(float(x), 8) for x in p],
+        'v': [round(float(x), 2) for x in v],
+        'y': y.tolist(),
+        'order_value': rank_order(p * v).tolist(),
+        'order_risk': rank_order(p).tolist(),
+    }
