@@ -150,7 +150,7 @@ def hotel_lead_effects(model, reference: pd.DataFrame, lead_grid: np.ndarray, n_
     """Resort vs City Hotel effect at each lead time, and average predicted probabilities.
 
     odds_ratio: conditional odds ratio Resort vs City at that lead time, other covariates held fixed
-    (exact Wald CI from the coefficient covariance). prob_*: predicted probability averaged over the
+    (Wald CI from the coefficient covariance). prob_*: predicted probability averaged over the
     reference bookings after setting their hotel and lead time (marginal standardization); the CI comes
     from draws of the coefficients from their estimated normal distribution.
     """

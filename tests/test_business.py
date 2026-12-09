@@ -95,7 +95,7 @@ def test_random_strategy_matches_its_expectation():
     curve = bz.coverage_curve({'model': P}, P, VALUE, Y, scenario(cost_per_contact=0), [1.0])
     for view in ['expected_net_benefit', 'outcome_conditioned_net_benefit']:
         model_all = curve.loc[curve['strategy'] == 'model', view].iloc[0]
-        random_all = curve.loc[curve['strategy'] == 'Random (expected)', view].iloc[0]
+        random_all = curve.loc[curve['strategy'] == 'Random (average)', view].iloc[0]
         assert model_all == pytest.approx(random_all)   # targeting everyone: ranking does not matter
 
 

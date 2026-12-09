@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hotel-cancellation"
-version = "2.0.0"
+version = "1.0.0"
 description = "Booking-time cancellation risk model and scenario-based decision analysis for two Portuguese hotels"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -12,7 +12,6 @@ dependencies = [
     "numpy>=1.26,<3",
     "pandas>=2.2,<4",
     "matplotlib>=3.8,<4",
-    "scipy>=1.11,<2",
     "statsmodels>=0.14,<0.16",
     "patsy>=0.5.6,<2",
     "scikit-learn>=1.4,<2",

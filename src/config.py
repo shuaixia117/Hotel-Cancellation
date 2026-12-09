@@ -20,7 +20,6 @@ SEED = 42
 # The prediction is made on the booking date. A model used from date T can only learn from
 # bookings whose outcome is known by T, i.e. bookings that arrived before T (every cancellation
 # in the data happens on or before the arrival date).
-DATA_START = pd.Timestamp('2015-07-01')      # first arrival date in the data
 DATA_END = pd.Timestamp('2017-08-31')        # last arrival date in the data
 VALIDATION_START = pd.Timestamp('2016-07-01')  # model selection: train on arrivals before, validate on bookings after
 TEST_START = pd.Timestamp('2017-01-01')        # final model: train on arrivals before, test on bookings after
@@ -69,7 +68,7 @@ TOP_K = [0.05, 0.10, 0.20, 0.30]     # share of bookings flagged as highest risk
 RISK_TIER_QUANTILES = (0.5, 0.8)     # Low: bottom 50%, Medium: next 30%, High: top 20% of training risk
 LEAD_BINS = [-1, 7, 30, 90, 180, 800]
 LEAD_LABELS = ['0-7', '8-30', '31-90', '91-180', '181+']
-MIN_SUBGROUP_EVENTS = 50             # subgroups with fewer cancellations are flagged as unstable
+MIN_SUBGROUP_EVENTS = 50             # subgroups with fewer cancellations or non-cancellations are flagged as unstable
 
 # ---------- Business scenarios (ILLUSTRATIVE ASSUMPTIONS, not hotel data) ----------
 # cost_per_contact: cost of one retention action, in the same currency units as ADR

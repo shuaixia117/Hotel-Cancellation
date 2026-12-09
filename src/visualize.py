@@ -24,7 +24,7 @@ def _save(fig, name: str, title: str | None = None) -> None:
 
 
 # ---------- Descriptive figures ----------
-def descriptive(df: pd.DataFrame, train: pd.DataFrame, refundable: pd.DataFrame) -> None:
+def descriptive(df: pd.DataFrame, train: pd.DataFrame, modeling: pd.DataFrame) -> None:
     # Bookings per arrival date
     fig, ax = plt.subplots(figsize=(10, 4))
     daily = df.groupby(['arrival_date', 'hotel']).size().unstack()
@@ -69,8 +69,8 @@ def descriptive(df: pd.DataFrame, train: pd.DataFrame, refundable: pd.DataFrame)
 
     # Drift of the previous-cancellation effect
     fig, ax = plt.subplots(figsize=(6, 4))
-    quarter = refundable['arrival_date'].dt.to_period('Q').astype(str)
-    rate = refundable.groupby([quarter, 'prev_cancel'])['is_canceled'].mean().unstack() * 100
+    quarter = modeling['arrival_date'].dt.to_period('Q').astype(str)
+    rate = modeling.groupby([quarter, 'prev_cancel'])['is_canceled'].mean().unstack() * 100
     ax.plot(rate.index, rate[0], 'o-', label='No previous cancellation')
     ax.plot(rate.index, rate[1], 'o-', label='Has previous cancellation')
     for q, label in [('2016Q3', 'Validation start'), ('2017Q1', 'Test start')]:
@@ -222,7 +222,7 @@ def subgroups(table: pd.DataFrame) -> None:
     a1.invert_yaxis()
     for ax in (a1, a2):
         ax.title.set_fontsize(10)
-    _save(fig, '14_subgroup_performance.png', 'Strict Logistic Model by Subgroup (Test Set; * = fewer than 50 events in a class)')
+    _save(fig, '14_subgroup_performance.png', 'Strict Logistic Model by Subgroup (Test Set; * = fewer than 50 cancellations or non-cancellations)')
 
 
 def daily(daily_df: pd.DataFrame) -> None:
